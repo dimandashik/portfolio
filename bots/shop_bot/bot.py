@@ -59,15 +59,28 @@ async def start(m: Message, state: FSMContext):
     await m.answer("Привет! Это демо-бот магазина «Зерно».", reply_markup=menu_kb())
 
 
-@dp.callback_query(F.data == "catalog")
-async def catalog(c: CallbackQuery):
+def catalog_view(uid: int):
+    """Текст и клавиатура каталога: вверху видно, что уже лежит в корзине."""
+    cart = carts.get(uid, {})
+    lines, total = cart_text(uid)
+    text = "Нажмите на товар, чтобы добавить в корзину."
+    if lines:
+        text += "\n\n🛒 В корзине:\n" + "\n".join(lines) + f"\n\nИтого: {total} ₽"
     kb = InlineKeyboardBuilder()
     for pid, (name, price) in PRODUCTS.items():
-        kb.button(text=f"{name} — {price} ₽", callback_data=f"add:{pid}")
-    kb.button(text="Корзина", callback_data="cart")
+        qty = cart.get(pid, 0)
+        mark = f" ✅ ×{qty}" if qty else ""
+        kb.button(text=f"{name} — {price} ₽{mark}", callback_data=f"add:{pid}")
+    count = sum(cart.values())
+    kb.button(text=f"Корзина ({count})" if count else "Корзина", callback_data="cart")
     kb.adjust(1)
-    await c.message.edit_text("Нажмите на товар, чтобы добавить в корзину:",
-                              reply_markup=kb.as_markup())
+    return text, kb.as_markup()
+
+
+@dp.callback_query(F.data == "catalog")
+async def catalog(c: CallbackQuery):
+    text, markup = catalog_view(c.from_user.id)
+    await c.message.edit_text(text, reply_markup=markup)
     await c.answer()
 
 
@@ -76,7 +89,9 @@ async def add(c: CallbackQuery):
     pid = int(c.data[4:])
     cart = carts.setdefault(c.from_user.id, {})
     cart[pid] = cart.get(pid, 0) + 1
-    await c.answer(f"Добавлено: {PRODUCTS[pid][0]}")
+    text, markup = catalog_view(c.from_user.id)
+    await c.message.edit_text(text, reply_markup=markup)
+    await c.answer(f"Добавлено: {PRODUCTS[pid][0]} (в корзине {cart[pid]})")
 
 
 @dp.callback_query(F.data == "cart")
