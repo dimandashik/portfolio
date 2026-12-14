@@ -96,6 +96,12 @@ h2{font:800 clamp(34px,5vw,60px)/1 var(--head);letter-spacing:-.035em}
 .bot .stack span{background:#20232d;color:#b9bbc6}
 .bot a.link{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:15px;color:#fff;border-bottom:1px solid #555;align-self:flex-start;padding-bottom:2px;transition:border-color .2s,color .2s}
 .bot a.link:hover{color:#9db0ff;border-color:#9db0ff}
+.bot .shot{display:block;border-radius:14px;overflow:hidden;border:1px solid #2a2d38;background:#0e1621;transition:border-color .2s}
+.bot .shot:hover{border-color:#7d93ff}
+.bot .shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left top}
+.bot .shot.narrow{max-width:260px}
+.bot .shot.narrow img{aspect-ratio:auto}
+.bot .shot-cap{font-size:12.5px;color:#7c7f8c;margin-top:-6px}
 
 .how{background:var(--text);color:#fff;padding-top:0}
 .how .wrap{border-top:1px solid #2a2d38;padding-top:80px;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
@@ -196,6 +202,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </div></div>
       <h3>Бот онлайн-записи</h3>
       <p>Услуга, дата, время и телефон. Занятые слоты скрываются, владелец получает уведомление.</p>
+      <a class="shot" href="screenshots/dialog/booking_bot_booking.jpg" target="_blank" rel="noopener"><img src="screenshots/web/booking_bot_booking.jpg" alt="Скриншот бота записи" loading="lazy"></a>
+      <div class="shot-cap">Реальный диалог в Telegram. Нажмите, чтобы открыть целиком</div>
       <div class="stack"><span>Python</span><span>aiogram 3</span><span>FSM</span></div>
       <a class="link" href="https://t.me/dmshbbot">Открыть бота @dmshbbot ↗</a>
       <a class="link" href="https://github.com/dimandashik/portfolio/tree/main/bots/booking_bot">Код на GitHub ↗</a>
@@ -212,6 +220,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </div></div>
       <h3>Бот-магазин</h3>
       <p>Каталог, корзина, адрес и телефон. Новый заказ приходит владельцу в Telegram.</p>
+      <a class="shot narrow" href="screenshots/dialog/shop_bot_cart.jpg" target="_blank" rel="noopener"><img src="screenshots/web/shop_bot_cart.jpg" alt="Скриншот бота-магазина" loading="lazy"></a>
+      <div class="shot-cap">Реальный диалог в Telegram: корзина с товарами</div>
       <div class="stack"><span>Python</span><span>aiogram 3</span><span>FSM</span></div>
       <a class="link" href="https://t.me/dmshsbot">Открыть бота @dmshsbot ↗</a>
       <a class="link" href="https://github.com/dimandashik/portfolio/tree/main/bots/shop_bot">Код на GitHub ↗</a>
@@ -228,6 +238,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </div></div>
       <h3>Бот FAQ и заявок</h3>
       <p>Отвечает на частые вопросы, собирает контакты и пересылает заявку менеджеру.</p>
+      <a class="shot" href="screenshots/dialog/faq_bot_request.jpg" target="_blank" rel="noopener"><img src="screenshots/web/faq_bot_request.jpg" alt="Скриншот бота FAQ" loading="lazy"></a>
+      <div class="shot-cap">Реальный диалог в Telegram. Нажмите, чтобы открыть целиком</div>
       <div class="stack"><span>Python</span><span>aiogram 3</span><span>FSM</span></div>
       <a class="link" href="https://t.me/dmshfbot">Открыть бота @dmshfbot ↗</a>
       <a class="link" href="https://github.com/dimandashik/portfolio/tree/main/bots/faq_bot">Код на GitHub ↗</a>
